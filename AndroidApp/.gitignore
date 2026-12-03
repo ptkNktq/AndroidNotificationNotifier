@@ -4,6 +4,7 @@
 *.keystore
 *.pepk
 
+.idea/caches/
 .idea/androidTestResultsUserPreferences.xml
 app/release/output-metadata.json
 
