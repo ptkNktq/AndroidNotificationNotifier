@@ -1,7 +1,11 @@
 package me.nya_n.notificationnotifier.ui.screen.app
 
+import android.Manifest
 import android.app.Application
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,10 +29,13 @@ class AppViewModel(
         val isNotificationAccessGranted = NotificationManagerCompat
             .getEnabledListenerPackages(context)
             .contains(packageName)
+        val isLocalNetworkAccessGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.CINNAMON_BUN
+                || ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED
         _uiState.update {
             it.copy(
                 isShowRequirePackageVisibilityDialog = !isPackageVisibilityGranted(),
-                isShowRequireNotificationAccessPermissionDialog = !isNotificationAccessGranted
+                isShowRequireNotificationAccessPermissionDialog = !isNotificationAccessGranted,
+                isShowRequireLocalNetworkAccessPermissionDialog = !isLocalNetworkAccessGranted,
             )
         }
     }
