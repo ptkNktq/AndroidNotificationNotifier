@@ -1,9 +1,9 @@
 [versions]
 # --- memo: unusedになっているがbuild-logic内から参照している ---
 # Android Sdk Versions
-compileSdk = "36"
+compileSdk = "37"
 minSdk = "35"
-targetSdk = "35"
+targetSdk = "37"
 # App Versions
 versionCode = "3"
 versionName = "1.2"
