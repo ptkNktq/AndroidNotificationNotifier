@@ -11,3 +11,7 @@ val Project.libs
 fun VersionCatalog.version(alias: String): String {
     return findVersion(alias).get().toString()
 }
+
+fun VersionCatalog.versionOrNull(alias: String): String {
+    return findVersion(alias).get().toString()
+}

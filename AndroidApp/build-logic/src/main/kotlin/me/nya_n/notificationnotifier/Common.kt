@@ -8,7 +8,13 @@ internal fun Project.configureCommon(
     extension: CommonExtension
 ) {
     extension.apply {
-        compileSdk = libs.version("compileSdk").toInt()
+        compileSdk {
+            version = release(libs.version("compileSdk").toInt()) {
+                libs.versionOrNull("compileSdkMinor")?.let {
+                    minorApiLevel = it.toInt()
+                }
+            }
+        }
         defaultConfig.apply {
             minSdk = libs.version("minSdk").toInt()
             testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
