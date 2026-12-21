@@ -29,7 +29,7 @@ import me.nya_n.notificationnotifier.ui.util.Sample
 class ContentScreenshotTest {
 
     @PreviewTest
-    @Preview(backgroundColor = 0xFFC7B5A8, showBackground = true)
+    @Preview(backgroundColor = 0xFFC7B5A8, showBackground = true, locale = "ja")
     @Composable
     fun MainContentScreenshotTest() {
         val snackbarHostState = remember { SnackbarHostState() }
@@ -49,7 +49,7 @@ class ContentScreenshotTest {
     }
 
     @PreviewTest
-    @Preview(backgroundColor = 0xFFC7B5A8, showBackground = true)
+    @Preview(backgroundColor = 0xFFC7B5A8, showBackground = true, locale = "ja")
     @Composable
     fun TargetContentScreenshotTest() {
         val items = listOf(
@@ -67,7 +67,7 @@ class ContentScreenshotTest {
     }
 
     @PreviewTest
-    @Preview(backgroundColor = 0xFFC7B5A8, showBackground = true)
+    @Preview(backgroundColor = 0xFFC7B5A8, showBackground = true, locale = "ja")
     @Composable
     fun DetailContentScreenshotTest() {
         AppTheme {
@@ -83,7 +83,7 @@ class ContentScreenshotTest {
     }
 
     @PreviewTest
-    @Preview(backgroundColor = 0xFFC7B5A8, showBackground = true)
+    @Preview(backgroundColor = 0xFFC7B5A8, showBackground = true, locale = "ja")
     @Composable
     fun SelectionContentScreenshotTest() {
         AppTheme {
@@ -98,7 +98,7 @@ class ContentScreenshotTest {
     }
 
     @PreviewTest
-    @Preview(backgroundColor = 0xFFC7B5A8, showBackground = true)
+    @Preview(backgroundColor = 0xFFC7B5A8, showBackground = true, locale = "ja")
     @Composable
     fun SettingsContentScreenshotTest() {
         AppTheme {
@@ -119,7 +119,7 @@ class ContentScreenshotTest {
     }
 
     @PreviewTest
-    @Preview(backgroundColor = 0xFFC7B5A8, showBackground = true)
+    @Preview(backgroundColor = 0xFFC7B5A8, showBackground = true, locale = "ja")
     @Composable
     fun LicenseContentScreenshotTest() {
         val snackbarHostState = remember { SnackbarHostState() }
