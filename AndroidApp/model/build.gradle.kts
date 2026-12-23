@@ -1,6 +1,7 @@
 plugins {
     id("common.library")
     alias(libs.plugins.com.google.devtools.ksp)
+    alias(libs.plugins.org.jetbrains.kotlin.serialization)
 }
 
 android {
@@ -8,6 +9,8 @@ android {
 }
 
 dependencies {
+    api(libs.kotlinx.serialization.json)
+
     // androidx
     // room
     implementation(libs.androidx.room.runtime)
