@@ -23,7 +23,7 @@ androidx-compose-bom = "2026.12.00"
 androidx-compose-activity = "1.13.1"
 androidx-compose-viewmodel = "2.11.1"
 androidx-compose-navigation = "2.10.2"
-androidx-compose-screenshot = "0.0.1-alpha14" # 更新止まってるので移行する (ref. https://developer.android.com/studio/preview/compose-screenshot-testing?hl=ja)
+androidx-compose-screenshot = "0.0.1-alpha18" # 更新止まってるので移行する (ref. https://developer.android.com/studio/preview/compose-screenshot-testing?hl=ja)
 junit = "4.13.2"
 com-google-truth = "1.4.5"
 androidx-test-ext = "1.3.0"
