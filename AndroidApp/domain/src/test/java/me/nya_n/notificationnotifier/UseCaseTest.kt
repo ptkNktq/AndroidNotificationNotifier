@@ -112,7 +112,7 @@ class UseCaseTest {
         // CI環境で実行しないようにする
         assumeTrue("Local only", System.getenv("CI") == null)
 
-        // テスト環境のIPアドレスに変更する
+        // デスクトップアプリを起動したうえで、テスト環境のIPアドレスに変更する
         every { userSettingsRepository.getUserSettings() } returns UserSettings(
             "192.168.10.18",
             8484,
