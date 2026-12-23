@@ -2,13 +2,12 @@ package me.nya_n.notificationnotifier.ui
 
 import android.Manifest
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
@@ -21,10 +20,14 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.google.gson.Gson
+import androidx.savedstate.SavedState
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import me.nya_n.notificationnotifier.model.InstalledApp
 import me.nya_n.notificationnotifier.ui.common.RequireNotificationPermissionDialog
 import me.nya_n.notificationnotifier.ui.common.RequirePackageVisibilityDialog
 import me.nya_n.notificationnotifier.ui.screen.about.AboutScreen
@@ -33,7 +36,6 @@ import me.nya_n.notificationnotifier.ui.screen.main.MainScreen
 import me.nya_n.notificationnotifier.ui.theme.AppTheme
 import me.nya_n.notificationnotifier.ui.util.LocalSharedTransitionScope
 import org.koin.androidx.compose.koinViewModel
-import java.net.URLEncoder
 
 @Composable
 fun AppScreen(
@@ -96,7 +98,7 @@ fun AppScreen(
         SharedTransitionLayout {
             NavHost(
                 navController = navController,
-                startDestination = Screen.Main.name,
+                startDestination = Route.Main,
                 enterTransition = {
                     slideInHorizontally(initialOffsetX = { it })
                 },
@@ -110,47 +112,54 @@ fun AppScreen(
                     slideOutHorizontally(targetOffsetX = { it })
                 },
             ) {
-                composable(Screen.Main.route) {
+                composable<Route.Main> {
                     CompositionLocalProvider(
                         LocalSharedTransitionScope provides this@SharedTransitionLayout
                     ) {
                         MainScreen(navController = navController)
                     }
                 }
-                composable(Screen.License.route) { LicenseScreen(navController) }
-                composable(Screen.About.route) { AboutScreen() }
+                composable<Route.Settings.License> { LicenseScreen(navController) }
+                composable<Route.Settings.About> { AboutScreen() }
             }
         }
     }
 }
 
-/** 画面遷移情報 */
-sealed class Screen(
-    val name: String,
-    private val args: List<String> = emptyList()
-) {
-    data object Main : Screen("main") {
-        data object Targets : Screen("targets")
-        data object Detail : Screen("detail", listOf("app"))
+object Route {
+    @Serializable
+    data object Main {
+        @Serializable
+        data object TargetList {
+            @Serializable
+            data class Detail(val app: InstalledApp)
+        }
     }
-    data object License : Screen("license")
-    data object Detail : Screen("detail", listOf("app"))
-    data object About : Screen("about")
 
-    val route: String
-        get() {
-            return if (args.isEmpty()) {
-                name
-            } else {
-                "$name/${args.joinToString(separator = "/") { "{$it}" }}"
-            }
-        }
+    @Serializable
+    data object Settings {
+        @Serializable
+        data object License
 
-    fun createRouteWithParams(
-        params: List<Any>
-    ): String {
-        return "$name/" + params.joinToString(separator = "/") {
-            URLEncoder.encode(Gson().toJson(it), "UTF-8")
-        }
+        @Serializable
+        data object About
+    }
+}
+
+val InstalledAppType = object : NavType<InstalledApp>(isNullableAllowed = false) {
+    override fun put(bundle: SavedState, key: String, value: InstalledApp) {
+        bundle.putString(key, Json.encodeToString(value))
+    }
+
+    override fun get(bundle: SavedState, key: String): InstalledApp? {
+        return Json.decodeFromString(bundle.getString(key) ?: return null)
+    }
+
+    override fun parseValue(value: String): InstalledApp {
+        return Json.decodeFromString(Uri.decode(value))
+    }
+
+    override fun serializeAsValue(value: InstalledApp): String {
+        return Uri.encode(Json.encodeToString(value))
     }
 }

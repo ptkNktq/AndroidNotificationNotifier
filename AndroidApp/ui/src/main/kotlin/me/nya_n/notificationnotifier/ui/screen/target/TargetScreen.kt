@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavController
 import me.nya_n.notificationnotifier.model.InstalledApp
+import me.nya_n.notificationnotifier.ui.Route
 import me.nya_n.notificationnotifier.ui.common.AppList
 import me.nya_n.notificationnotifier.ui.common.SnackbarMessage
 import me.nya_n.notificationnotifier.ui.theme.AppTheme
@@ -39,7 +40,7 @@ fun TargetScreen(
         items = uiState.items,
         isLoading = uiState.isLoading
     ) {
-        navController.navigate(Screen.Detail.createRouteWithParams(listOf(it)))
+        navController.navigate(Route.Main.TargetList.Detail(it))
     }
 }
 

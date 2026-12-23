@@ -59,9 +59,9 @@ fun MainScreen(navController: NavController) {
         TabItem(stringResource(id = R.string.targets), Icons.Outlined.NotificationsActive) {
             NavHost(
                 navController = tab1NavController,
-                startDestination = Screen.Main.Targets.name
+                startDestination = Route.Main.TargetList
             ) {
-                composable(Screen.Main.Targets.route) {
+                composable<Route.Main.TargetList> {
                     CompositionLocalProvider(
                         LocalAnimatedVisibilityScope provides this@composable
                     ) {
@@ -71,17 +71,15 @@ fun MainScreen(navController: NavController) {
                         )
                     }
                 }
-                composable(Screen.Main.Detail.route) {
-                    val app = Gson().fromJson(
-                        it.arguments?.getString("app"),
-                        InstalledApp::class.java
-                    )
+                composable<Route.Main.TargetList.Detail>(
+                    typeMap = mapOf(typeOf<InstalledApp>() to InstalledAppType)
+                ) {
                     CompositionLocalProvider(
                         LocalAnimatedVisibilityScope provides this@composable
                     ) {
                         DetailScreen(
                             navController = tab1NavController,
-                            app = app
+                            app = it.toRoute<Route.Main.TargetList.Detail>().app
                         )
                     }
                 }
@@ -98,8 +96,9 @@ fun MainScreen(navController: NavController) {
         },
     )
     val pagerState = rememberPagerState(pageCount = { tabItems.size })
-    val isTab1RootScreen =
-        tab1NavController.currentBackStackEntryAsState().value?.destination?.route == Screen.Main.Targets.route
+    val isTab1RootScreen = tab1NavController.currentBackStackEntryAsState().value
+        ?.destination
+        ?.hasRoute<Route.Main.TargetList>() == true
     val onBack: (() -> Unit)? = if (pagerState.currentPage == 0 && !isTab1RootScreen) {
         { tab1NavController.popBackStack() }
     } else null
