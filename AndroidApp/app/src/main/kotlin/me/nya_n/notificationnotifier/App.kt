@@ -44,7 +44,7 @@ import me.nya_n.notificationnotifier.domain.usecase.impl.SaveFilterConditionUseC
 import me.nya_n.notificationnotifier.domain.usecase.impl.SaveWifiOnlyNotificationSettingUseCaseImpl
 import me.nya_n.notificationnotifier.domain.usecase.impl.ToggleIgnoreSummaryUseCaseImpl
 import me.nya_n.notificationnotifier.model.AppConfig
-import me.nya_n.notificationnotifier.ui.screen.app.AppViewModel
+import me.nya_n.notificationnotifier.ui.AppViewModel
 import me.nya_n.notificationnotifier.ui.screen.detail.DetailViewModel
 import me.nya_n.notificationnotifier.ui.screen.selection.SelectionViewModel
 import me.nya_n.notificationnotifier.ui.screen.settings.SettingsViewModel

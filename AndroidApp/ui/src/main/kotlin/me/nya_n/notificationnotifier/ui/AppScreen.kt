@@ -1,4 +1,4 @@
-package me.nya_n.notificationnotifier.ui.screen.app
+package me.nya_n.notificationnotifier.ui
 
 import android.Manifest
 import android.content.Intent

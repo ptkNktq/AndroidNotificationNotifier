@@ -12,7 +12,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import me.nya_n.notificationnotifier.ui.screen.app.AppScreen
 import me.nya_n.notificationnotifier.ui.theme.AppColors
 
 class MainActivity : AppCompatActivity() {
