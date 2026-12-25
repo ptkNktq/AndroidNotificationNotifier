@@ -37,8 +37,6 @@ import com.mikepenz.aboutlibraries.ui.compose.m3.style.m3VariantColors
 import com.mikepenz.aboutlibraries.ui.compose.style.LicenseHueResolver
 import com.mikepenz.aboutlibraries.ui.compose.style.defaultLicensePalette
 import com.mikepenz.aboutlibraries.ui.compose.style.withPaletteFallback
-import com.mikepenz.aboutlibraries.ui.compose.variant.LibraryActionMode
-import com.mikepenz.aboutlibraries.ui.compose.variant.LibraryDetailMode
 import me.nya_n.notificationnotifier.ui.common.AppScaffold
 import me.nya_n.notificationnotifier.ui.theme.AppColors
 import me.nya_n.notificationnotifier.ui.theme.AppTheme
@@ -82,7 +80,7 @@ fun LicenseContent(
             onDialogLibraryChange = onDialogLibraryChange,
             onSheetLibraryChange = { },
 
-            Modifier
+            modifier = Modifier
                 .padding(it)
                 .fillMaxSize(),
             colors = LibraryDefaults.libraryColors(
@@ -110,8 +108,6 @@ fun LicenseContent(
                         .background(MaterialTheme.colorScheme.secondaryContainer)
                 )
             },
-            actionMode = LibraryActionMode.Chips,
-            detailMode = LibraryDetailMode.Inline,
         )
     }
 }
