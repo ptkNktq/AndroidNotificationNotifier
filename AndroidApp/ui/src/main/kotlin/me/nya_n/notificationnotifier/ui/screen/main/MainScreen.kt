@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
@@ -41,7 +40,10 @@ import me.nya_n.notificationnotifier.ui.theme.AppTheme
 
 /** メイン画面 */
 @Composable
-fun MainScreen(navController: NavController) {
+fun MainScreen(
+    onNavigateToLicense: () -> Unit,
+    onNavigateToAbout: () -> Unit,
+) {
     val snackbarHostState = remember { SnackbarHostState() }
     val tab1NavController = rememberNavController()
     val activity = LocalActivity.current
@@ -58,8 +60,9 @@ fun MainScreen(navController: NavController) {
         },
         TabItem(stringResource(id = R.string.settings), Icons.Outlined.Settings) {
             SettingsScreen(
-                navController = navController,
-                snackbarHostState = snackbarHostState
+                snackbarHostState = snackbarHostState,
+                onNavigateToLicense = { onNavigateToLicense() },
+                onNavigateToAbout = { onNavigateToAbout() }
             )
         },
     )

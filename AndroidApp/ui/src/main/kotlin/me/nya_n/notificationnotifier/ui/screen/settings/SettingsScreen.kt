@@ -46,13 +46,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import me.nya_n.notificationnotifier.model.Backup
 import me.nya_n.notificationnotifier.ui.R
 import me.nya_n.notificationnotifier.ui.common.AppOutlinedButton
 import me.nya_n.notificationnotifier.ui.common.Category
 import me.nya_n.notificationnotifier.ui.common.SnackbarMessage
-import me.nya_n.notificationnotifier.ui.navigation.Route
 import me.nya_n.notificationnotifier.ui.theme.AppColors
 import me.nya_n.notificationnotifier.ui.theme.AppTheme
 import org.koin.androidx.compose.koinViewModel
@@ -60,9 +58,10 @@ import org.koin.androidx.compose.koinViewModel
 /** 設定画面 */
 @Composable
 fun SettingsScreen(
-    navController: NavController,
     snackbarHostState: SnackbarHostState,
-    viewModel: SettingsViewModel = koinViewModel()
+    viewModel: SettingsViewModel = koinViewModel(),
+    onNavigateToLicense: () -> Unit,
+    onNavigateToAbout: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val uiEvents by viewModel.uiEvent.collectAsState()
@@ -121,8 +120,8 @@ fun SettingsScreen(
         onWifiOnlySettingChanged = { viewModel.updateWifiOnlySetting(it) },
         onExportData = { viewModel.event(UiEvent.ExportData()) },
         onImportData = { viewModel.event(UiEvent.ImportData()) },
-        onLicense = { navController.navigate(Route.Settings.License) },
-        onAboutDeveloper = { navController.navigate(Route.Settings.About) }
+        onLicense = { onNavigateToLicense() },
+        onAboutDeveloper = { onNavigateToAbout() }
     )
 }
 

@@ -11,20 +11,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.NavController
 import me.nya_n.notificationnotifier.model.InstalledApp
 import me.nya_n.notificationnotifier.ui.common.AppList
 import me.nya_n.notificationnotifier.ui.common.SnackbarMessage
-import me.nya_n.notificationnotifier.ui.navigation.Route
 import me.nya_n.notificationnotifier.ui.theme.AppTheme
 import org.koin.androidx.compose.koinViewModel
 
 /** 通知送信ターゲットに追加したアプリリスト */
 @Composable
 fun TargetScreen(
-    navController: NavController,
     snackbarHostState: SnackbarHostState,
-    viewModel: TargetViewModel = koinViewModel()
+    viewModel: TargetViewModel = koinViewModel(),
+    onNavigateToDetail: (InstalledApp) -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     LaunchedEffect(Unit) {
@@ -40,7 +38,7 @@ fun TargetScreen(
         items = uiState.items,
         isLoading = uiState.isLoading
     ) {
-        navController.navigate(Route.Main.TargetList.Detail(it))
+        onNavigateToDetail(it)
     }
 }
 

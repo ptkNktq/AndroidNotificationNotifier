@@ -48,17 +48,30 @@ fun AppNavHost(navController: NavHostController) {
                 CompositionLocalProvider(
                     LocalSharedTransitionScope provides this@SharedTransitionLayout
                 ) {
-                    MainScreen(navController = navController)
+                    MainScreen(
+                        onNavigateToLicense = {
+                            navController.navigate(Route.Settings.License)
+                        },
+                        onNavigateToAbout = {
+                            navController.navigate(Route.Settings.About)
+                        }
+                    )
                 }
             }
-            composable<Route.Settings.License> { LicenseScreen(navController) }
+            composable<Route.Settings.License> {
+                LicenseScreen(
+                    onNavigateBack = {
+                        navController.popBackStack()
+                    }
+                )
+            }
             composable<Route.Settings.About> { AboutScreen() }
         }
     }
 }
 
 @Composable
-fun MainNavHost(navController: NavHostController, snackbarHostState: SnackbarHostState) {
+fun MainNav1Host(navController: NavHostController, snackbarHostState: SnackbarHostState) {
     NavHost(
         navController = navController,
         startDestination = Route.Main.TargetList
@@ -68,8 +81,10 @@ fun MainNavHost(navController: NavHostController, snackbarHostState: SnackbarHos
                 LocalAnimatedVisibilityScope provides this@composable
             ) {
                 TargetScreen(
-                    navController = navController,
-                    snackbarHostState = snackbarHostState
+                    snackbarHostState = snackbarHostState,
+                    onNavigateToDetail = {
+                        navController.navigate(Route.Main.TargetList.Detail(it))
+                    },
                 )
             }
         }
@@ -81,8 +96,10 @@ fun MainNavHost(navController: NavHostController, snackbarHostState: SnackbarHos
             ) {
                 val detail: Route.Main.TargetList.Detail = it.toRoute()
                 DetailScreen(
-                    navController = navController,
-                    app = detail.app
+                    app = detail.app,
+                    onNavigateBack = {
+                        navController.popBackStack()
+                    }
                 )
             }
         }
