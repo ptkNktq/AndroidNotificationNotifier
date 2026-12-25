@@ -67,9 +67,6 @@ fun DetailScreen(
         app = app,
         onDeleteApp = {
             viewModel.deleteTarget()
-            navController.previousBackStackEntry?.apply {
-                savedStateHandle["deletedApp"] = app
-            }
             navController.popBackStack()
         },
         isIgnoreSummary = uiState.isIgnoreSummary,
