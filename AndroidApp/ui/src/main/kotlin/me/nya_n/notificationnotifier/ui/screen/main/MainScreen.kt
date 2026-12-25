@@ -19,7 +19,6 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -28,25 +27,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import kotlinx.coroutines.launch
-import me.nya_n.notificationnotifier.model.InstalledApp
-import me.nya_n.notificationnotifier.ui.InstalledAppType
 import me.nya_n.notificationnotifier.ui.R
-import me.nya_n.notificationnotifier.ui.Route
 import me.nya_n.notificationnotifier.ui.common.AppScaffold
 import me.nya_n.notificationnotifier.ui.common.EmptyView
-import me.nya_n.notificationnotifier.ui.screen.detail.DetailScreen
+import me.nya_n.notificationnotifier.ui.navigation.MainNavHost
+import me.nya_n.notificationnotifier.ui.navigation.Route
 import me.nya_n.notificationnotifier.ui.screen.selection.SelectionScreen
 import me.nya_n.notificationnotifier.ui.screen.settings.SettingsScreen
-import me.nya_n.notificationnotifier.ui.screen.target.TargetScreen
 import me.nya_n.notificationnotifier.ui.theme.AppTheme
-import me.nya_n.notificationnotifier.ui.util.LocalAnimatedVisibilityScope
-import kotlin.reflect.typeOf
 
 /** メイン画面 */
 @Composable
@@ -57,33 +48,10 @@ fun MainScreen(navController: NavController) {
     val scope = rememberCoroutineScope()
     val tabItems = listOf(
         TabItem(stringResource(id = R.string.targets), Icons.Outlined.NotificationsActive) {
-            NavHost(
+            MainNavHost(
                 navController = tab1NavController,
-                startDestination = Route.Main.TargetList
-            ) {
-                composable<Route.Main.TargetList> {
-                    CompositionLocalProvider(
-                        LocalAnimatedVisibilityScope provides this@composable
-                    ) {
-                        TargetScreen(
-                            navController = tab1NavController,
-                            snackbarHostState = snackbarHostState
-                        )
-                    }
-                }
-                composable<Route.Main.TargetList.Detail>(
-                    typeMap = mapOf(typeOf<InstalledApp>() to InstalledAppType)
-                ) {
-                    CompositionLocalProvider(
-                        LocalAnimatedVisibilityScope provides this@composable
-                    ) {
-                        DetailScreen(
-                            navController = tab1NavController,
-                            app = it.toRoute<Route.Main.TargetList.Detail>().app
-                        )
-                    }
-                }
-            }
+                snackbarHostState = snackbarHostState
+            )
         },
         TabItem(stringResource(id = R.string.apps), Icons.AutoMirrored.Rounded.List) {
             SelectionScreen(snackbarHostState = snackbarHostState)

@@ -49,10 +49,10 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import me.nya_n.notificationnotifier.model.Backup
 import me.nya_n.notificationnotifier.ui.R
-import me.nya_n.notificationnotifier.ui.Route
 import me.nya_n.notificationnotifier.ui.common.AppOutlinedButton
 import me.nya_n.notificationnotifier.ui.common.Category
 import me.nya_n.notificationnotifier.ui.common.SnackbarMessage
+import me.nya_n.notificationnotifier.ui.navigation.Route
 import me.nya_n.notificationnotifier.ui.theme.AppColors
 import me.nya_n.notificationnotifier.ui.theme.AppTheme
 import org.koin.androidx.compose.koinViewModel
