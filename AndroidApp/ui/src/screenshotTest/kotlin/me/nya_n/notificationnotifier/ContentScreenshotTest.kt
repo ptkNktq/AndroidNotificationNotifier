@@ -1,5 +1,8 @@
 package me.nya_n.notificationnotifier
 
+import androidx.compose.foundation.IndicationNodeFactory
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.List
@@ -7,7 +10,10 @@ import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.ui.tooling.preview.Preview
 import com.android.tools.screenshot.PreviewTest
 import com.mikepenz.aboutlibraries.Libs
@@ -169,6 +175,23 @@ class ContentScreenshotTest {
                     organization = null,
                     scm = null,
                     licenses = setOf()
+                ),
+                Library(
+                    uniqueId = "sample4",
+                    artifactVersion = null,
+                    name = "sample4",
+                    description = null,
+                    website = null,
+                    developers = listOf(Developer("withPaletteFallback 時の色確認用", null)),
+                    organization = null,
+                    scm = null,
+                    licenses = setOf(
+                        License(
+                            name = "Unknown",
+                            url = null,
+                            hash = "ghi789hash",
+                        )
+                    )
                 )
             ),
             licenses = setOf(),
@@ -177,8 +200,57 @@ class ContentScreenshotTest {
             LicenseContent(
                 snackbarHostState = snackbarHostState,
                 libraries = libs,
+                dialogLibrary = null,
+                onDialogLibraryChange = { },
                 onBack = { }
             )
+        }
+    }
+
+    @PreviewTest
+    @Preview(backgroundColor = 0xFFC7B5A8, showBackground = true, locale = "ja")
+    @Composable
+    private fun DialogLicensePreview() {
+        val snackbarHostState = remember { SnackbarHostState() }
+        // previewで表示する際に、おそらくDialog内のBoxにフォーカスが当たることが原因で、ライセンス本文の背景の色が変わってしまう。
+        // 実機では発生せず、実機とpreviewで見た目が変わってしまうので、このpreviewのみCompositionLocalProviderでIndicationを無効にする。
+        val noIndication = object : IndicationNodeFactory {
+            override fun create(interactionSource: InteractionSource): DelegatableNode =
+                object : Modifier.Node() {}
+
+            override fun equals(other: Any?): Boolean = other === this
+            override fun hashCode(): Int = System.identityHashCode(this)
+        }
+        AppTheme {
+            CompositionLocalProvider(LocalIndication provides noIndication) {
+                LicenseContent(
+                    snackbarHostState = snackbarHostState,
+                    libraries = Libs(
+                        libraries = listOf(),
+                        licenses = setOf()
+                    ),
+                    dialogLibrary = Library(
+                        uniqueId = "sample1",
+                        artifactVersion = "1.2.3",
+                        name = "sample1",
+                        description = "test description",
+                        website = "https://nya-n.me",
+                        developers = listOf(Developer("kani", null)),
+                        organization = null,
+                        scm = Scm(null, null, null),
+                        licenses = setOf(
+                            License(
+                                name = "Apache-2.0",
+                                url = "https://www.apache.org/licenses/LICENSE-2.0",
+                                licenseContent = "Sample license message...",
+                                hash = "abc123hash"
+                            )
+                        )
+                    ),
+                    onDialogLibraryChange = { },
+                    onBack = { },
+                )
+            }
         }
     }
 }
