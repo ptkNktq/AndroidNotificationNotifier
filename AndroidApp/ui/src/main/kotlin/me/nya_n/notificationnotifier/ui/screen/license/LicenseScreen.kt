@@ -49,27 +49,25 @@ fun LicenseScreen(
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val libraries by produceLibraries()
+    var openDialog by remember { mutableStateOf<Library?>(null) }
     LicenseContent(
         snackbarHostState = snackbarHostState,
         libraries = libraries,
-        onBack = onNavigateBack
+        dialogLibrary = openDialog,
+        onDialogLibraryChange = { openDialog = it },
+        onBack = onNavigateBack,
     )
 }
 
-/**
- * @param dialogLibrary preview用。本番では指定禁止。
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LicenseContent(
     snackbarHostState: SnackbarHostState,
     libraries: Libs?,
+    dialogLibrary: Library?,
+    onDialogLibraryChange: (Library?) -> Unit,
     onBack: () -> Unit,
-    dialogLibrary: Library? = null,
 ) {
-    var openDialog by remember { mutableStateOf(dialogLibrary) }
-    var openSheet by remember { mutableStateOf<Library?>(null) }
-
     AppScaffold(
         snackbarHostState = snackbarHostState,
         onBack = onBack
@@ -78,10 +76,11 @@ fun LicenseContent(
             libraries,
 
             // previewでDialog表示の確認をするために、下記4引数を必要とする方の LibrariesContainer を使っている
-            dialogLibrary = openDialog,
-            sheetLibrary = openSheet,
-            onDialogLibraryChange = { lib -> openDialog = lib },
-            onSheetLibraryChange = { lib -> openSheet = lib },
+            // シートで開く経路はないので null
+            dialogLibrary = dialogLibrary,
+            sheetLibrary = null,
+            onDialogLibraryChange = onDialogLibraryChange,
+            onSheetLibraryChange = { },
 
             Modifier
                 .padding(it)
@@ -192,7 +191,9 @@ private fun LicensePreview() {
         LicenseContent(
             snackbarHostState = snackbarHostState,
             libraries = libs,
-            onBack = { }
+            dialogLibrary = null,
+            onDialogLibraryChange = { },
+            onBack = { },
         )
     }
 }
@@ -218,7 +219,6 @@ private fun DialogLicensePreview() {
                     libraries = listOf(),
                     licenses = setOf()
                 ),
-                onBack = { },
                 dialogLibrary = Library(
                     uniqueId = "sample1",
                     artifactVersion = "1.2.3",
@@ -236,7 +236,9 @@ private fun DialogLicensePreview() {
                             hash = "abc123hash"
                         )
                     )
-                )
+                ),
+                onDialogLibraryChange = { },
+                onBack = { },
             )
         }
     }

@@ -200,6 +200,8 @@ class ContentScreenshotTest {
             LicenseContent(
                 snackbarHostState = snackbarHostState,
                 libraries = libs,
+                dialogLibrary = null,
+                onDialogLibraryChange = { },
                 onBack = { }
             )
         }
@@ -227,7 +229,6 @@ class ContentScreenshotTest {
                         libraries = listOf(),
                         licenses = setOf()
                     ),
-                    onBack = { },
                     dialogLibrary = Library(
                         uniqueId = "sample1",
                         artifactVersion = "1.2.3",
@@ -245,7 +246,9 @@ class ContentScreenshotTest {
                                 hash = "abc123hash"
                             )
                         )
-                    )
+                    ),
+                    onDialogLibraryChange = { },
+                    onBack = { },
                 )
             }
         }
