@@ -1,4 +1,4 @@
-package me.nya_n.notificationnotifier.ui.screen.app
+package me.nya_n.notificationnotifier.ui
 
 data class UiState(
     val isShowRequirePackageVisibilityDialog: Boolean = false,

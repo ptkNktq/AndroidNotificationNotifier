@@ -1,6 +1,7 @@
 plugins {
     id("common.library.compose")
     alias(libs.plugins.screenshot)
+    alias(libs.plugins.org.jetbrains.kotlin.serialization)
 }
 
 android {
@@ -10,6 +11,8 @@ android {
 
 dependencies {
     implementation(project(":domain"))
+
+    implementation(libs.kotlinx.serialization.json)
 
     // androidx
     implementation(libs.androidx.core.ktx)

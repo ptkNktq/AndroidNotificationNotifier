@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import com.mikepenz.aboutlibraries.Libs
 import com.mikepenz.aboutlibraries.entity.Developer
 import com.mikepenz.aboutlibraries.entity.Library
@@ -29,15 +28,15 @@ import me.nya_n.notificationnotifier.ui.common.AppScaffold
 import me.nya_n.notificationnotifier.ui.theme.AppTheme
 
 @Composable
-fun LicenseScreen(navController: NavController) {
+fun LicenseScreen(
+    onNavigateBack: () -> Unit,
+) {
     val snackbarHostState = remember { SnackbarHostState() }
     val libraries by produceLibraries()
     LicenseContent(
         snackbarHostState = snackbarHostState,
         libraries = libraries,
-        onBack = {
-            navController.popBackStack()
-        }
+        onBack = onNavigateBack
     )
 }
 

@@ -33,7 +33,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import me.nya_n.notificationnotifier.model.InstalledApp
 import me.nya_n.notificationnotifier.ui.R
 import me.nya_n.notificationnotifier.ui.common.AppOutlinedButton
@@ -51,9 +50,9 @@ import org.koin.core.parameter.parametersOf
 /** 詳細画面 */
 @Composable
 fun DetailScreen(
-    navController: NavController,
     app: InstalledApp,
     viewModel: DetailViewModel = koinViewModel { parametersOf(app) },
+    onNavigateBack: () -> Unit,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val uiState by viewModel.uiState.collectAsState()
@@ -67,10 +66,7 @@ fun DetailScreen(
         app = app,
         onDeleteApp = {
             viewModel.deleteTarget()
-            navController.previousBackStackEntry?.apply {
-                savedStateHandle["deletedApp"] = app
-            }
-            navController.popBackStack()
+            onNavigateBack()
         },
         isIgnoreSummary = uiState.isIgnoreSummary,
         onIgnoreSummaryChanged = { viewModel.onIgnoreSummaryChanged() },
