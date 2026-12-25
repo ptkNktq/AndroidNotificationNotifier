@@ -169,6 +169,23 @@ class ContentScreenshotTest {
                     organization = null,
                     scm = null,
                     licenses = setOf()
+                ),
+                Library(
+                    uniqueId = "sample4",
+                    artifactVersion = null,
+                    name = "sample4",
+                    description = null,
+                    website = null,
+                    developers = listOf(Developer("withPaletteFallback 時の色確認用", null)),
+                    organization = null,
+                    scm = null,
+                    licenses = setOf(
+                        License(
+                            name = "Unknown",
+                            url = null,
+                            hash = "ghi789hash",
+                        )
+                    )
                 )
             ),
             licenses = setOf(),
