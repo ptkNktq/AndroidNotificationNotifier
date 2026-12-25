@@ -36,7 +36,7 @@ fun LicenseScreen(
     LicenseContent(
         snackbarHostState = snackbarHostState,
         libraries = libraries,
-        onBack = { onNavigateBack() }
+        onBack = onNavigateBack
     )
 }
 

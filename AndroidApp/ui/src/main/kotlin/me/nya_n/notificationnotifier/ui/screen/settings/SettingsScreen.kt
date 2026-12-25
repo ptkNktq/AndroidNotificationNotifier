@@ -120,8 +120,8 @@ fun SettingsScreen(
         onWifiOnlySettingChanged = { viewModel.updateWifiOnlySetting(it) },
         onExportData = { viewModel.event(UiEvent.ExportData()) },
         onImportData = { viewModel.event(UiEvent.ImportData()) },
-        onLicense = { onNavigateToLicense() },
-        onAboutDeveloper = { onNavigateToAbout() }
+        onLicense = onNavigateToLicense,
+        onAboutDeveloper = onNavigateToAbout
     )
 }
 

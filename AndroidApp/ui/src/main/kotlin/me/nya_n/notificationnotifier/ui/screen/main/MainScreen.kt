@@ -61,8 +61,8 @@ fun MainScreen(
         TabItem(stringResource(id = R.string.settings), Icons.Outlined.Settings) {
             SettingsScreen(
                 snackbarHostState = snackbarHostState,
-                onNavigateToLicense = { onNavigateToLicense() },
-                onNavigateToAbout = { onNavigateToAbout() }
+                onNavigateToLicense = onNavigateToLicense,
+                onNavigateToAbout = onNavigateToAbout
             )
         },
     )
