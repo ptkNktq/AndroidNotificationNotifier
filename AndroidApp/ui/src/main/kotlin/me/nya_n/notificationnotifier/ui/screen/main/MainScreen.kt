@@ -32,8 +32,8 @@ import kotlinx.coroutines.launch
 import me.nya_n.notificationnotifier.ui.R
 import me.nya_n.notificationnotifier.ui.common.AppScaffold
 import me.nya_n.notificationnotifier.ui.common.EmptyView
-import me.nya_n.notificationnotifier.ui.navigation.MainNavHost
 import me.nya_n.notificationnotifier.ui.navigation.Route
+import me.nya_n.notificationnotifier.ui.navigation.Tab1NavHost
 import me.nya_n.notificationnotifier.ui.screen.selection.SelectionScreen
 import me.nya_n.notificationnotifier.ui.screen.settings.SettingsScreen
 import me.nya_n.notificationnotifier.ui.theme.AppTheme
@@ -50,7 +50,7 @@ fun MainScreen(
     val scope = rememberCoroutineScope()
     val tabItems = listOf(
         TabItem(stringResource(id = R.string.targets), Icons.Outlined.NotificationsActive) {
-            MainNavHost(
+            Tab1NavHost(
                 navController = tab1NavController,
                 snackbarHostState = snackbarHostState
             )

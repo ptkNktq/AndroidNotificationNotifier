@@ -71,7 +71,7 @@ fun AppNavHost(navController: NavHostController) {
 }
 
 @Composable
-fun MainNav1Host(navController: NavHostController, snackbarHostState: SnackbarHostState) {
+fun Tab1NavHost(navController: NavHostController, snackbarHostState: SnackbarHostState) {
     NavHost(
         navController = navController,
         startDestination = Route.Main.TargetList
