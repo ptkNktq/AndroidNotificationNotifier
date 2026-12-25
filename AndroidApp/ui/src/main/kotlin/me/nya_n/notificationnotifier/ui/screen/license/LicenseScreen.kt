@@ -66,6 +66,10 @@ fun LicenseContent(
     onDialogLibraryChange: (Library?) -> Unit,
     onBack: () -> Unit,
 ) {
+    val licenseHueResolver = remember {
+        LicenseHueResolver(LightM3LicensePalette)
+            .withPaletteFallback(defaultLicensePalette(isDark = false))
+    }
     AppScaffold(
         snackbarHostState = snackbarHostState,
         onBack = onBack
@@ -96,8 +100,7 @@ fun LicenseContent(
                 rowSubtleContent = AppColors.Brown,
                 actionOutlineContent = AppColors.Brown,
                 actionOutlineBorder = AppColors.Brown,
-                licenseHueResolver = LicenseHueResolver(LightM3LicensePalette)
-                    .withPaletteFallback(defaultLicensePalette(isDark = false)),
+                licenseHueResolver = licenseHueResolver,
             ),
             divider = {
                 Box(
