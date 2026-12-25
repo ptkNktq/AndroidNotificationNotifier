@@ -2,10 +2,10 @@ package me.nya_n.notificationnotifier.ui.screen.license
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -24,7 +24,15 @@ import com.mikepenz.aboutlibraries.ui.compose.LibraryDefaults
 import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
 import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
 import com.mikepenz.aboutlibraries.ui.compose.m3.libraryColors
+import com.mikepenz.aboutlibraries.ui.compose.m3.style.LightM3LicensePalette
+import com.mikepenz.aboutlibraries.ui.compose.m3.style.m3VariantColors
+import com.mikepenz.aboutlibraries.ui.compose.style.LicenseHueResolver
+import com.mikepenz.aboutlibraries.ui.compose.style.defaultLicensePalette
+import com.mikepenz.aboutlibraries.ui.compose.style.withPaletteFallback
+import com.mikepenz.aboutlibraries.ui.compose.variant.LibraryActionMode
+import com.mikepenz.aboutlibraries.ui.compose.variant.LibraryDetailMode
 import me.nya_n.notificationnotifier.ui.common.AppScaffold
+import me.nya_n.notificationnotifier.ui.theme.AppColors
 import me.nya_n.notificationnotifier.ui.theme.AppTheme
 
 @Composable
@@ -52,11 +60,21 @@ fun LicenseContent(
     ) {
         LibrariesContainer(
             libraries,
-            Modifier.padding(it),
+            Modifier
+                .padding(it)
+                .fillMaxSize(),
             colors = LibraryDefaults.libraryColors(
                 libraryBackgroundColor = Color.Transparent,
-                dialogBackgroundColor = AlertDialogDefaults.containerColor,
-                dialogConfirmButtonColor = AlertDialogDefaults.textContentColor
+            ),
+            variantColors = LibraryDefaults.m3VariantColors(
+                rowBackground = Color.Transparent,
+                rowExpandedBackground = Color.Transparent,
+                rowOnBackground = AppColors.Brown,
+                rowSubtleContent = AppColors.Brown,
+                actionOutlineContent = AppColors.Brown,
+                actionOutlineBorder = AppColors.Brown,
+                licenseHueResolver = LicenseHueResolver(LightM3LicensePalette)
+                    .withPaletteFallback(defaultLicensePalette(isDark = false))
             ),
             divider = {
                 Box(
@@ -66,7 +84,9 @@ fun LicenseContent(
                         .padding(horizontal = 16.dp)
                         .background(MaterialTheme.colorScheme.secondaryContainer)
                 )
-            }
+            },
+            actionMode = LibraryActionMode.Chips,
+            detailMode = LibraryDetailMode.Inline,
         )
     }
 }
@@ -121,6 +141,23 @@ private fun LicensePreview() {
                 organization = null,
                 scm = null,
                 licenses = setOf()
+            ),
+            Library(
+                uniqueId = "sample4",
+                artifactVersion = null,
+                name = "sample4",
+                description = null,
+                website = null,
+                developers = listOf(Developer("withPaletteFallback 時の色確認用", null)),
+                organization = null,
+                scm = null,
+                licenses = setOf(
+                    License(
+                        name = "Unknown",
+                        url = null,
+                        hash = "ghi789hash",
+                    )
+                )
             )
         ),
         licenses = setOf(),
